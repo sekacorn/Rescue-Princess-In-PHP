@@ -8,33 +8,23 @@ echo "  BUILDING RESCUE PRINCESS IN PHP"
 echo "========================================"
 echo ""
 
-# Check if composer is installed
-if ! command -v composer &> /dev/null; then
-    echo "[ERROR] Composer is not installed!"
-    echo "Please install Composer from https://getcomposer.org/"
+# PHP is the only runtime requirement
+if ! command -v php &> /dev/null; then
+    echo "[ERROR] PHP is not installed!"
+    echo "Please install PHP from https://www.php.net/"
     echo ""
     exit 1
 fi
 
-echo "[1/3] Running composer install..."
-composer install
-
-if [ $? -ne 0 ]; then
-    echo "[ERROR] Composer install failed!"
-    exit 1
+if command -v composer &> /dev/null; then
+    echo "Generating optimized Composer autoloader..."
+    composer install --no-interaction --optimize-autoloader || exit 1
+else
+    echo "Composer is not installed; using the built-in autoloader."
 fi
 
 echo ""
-echo "[2/3] Generating optimized autoloader..."
-composer dump-autoload -o
-
-if [ $? -ne 0 ]; then
-    echo "[ERROR] Autoload generation failed!"
-    exit 1
-fi
-
-echo ""
-echo "[3/3] Build complete!"
+echo "Build complete!"
 echo ""
 echo "========================================"
 echo "  BUILD SUCCESSFUL!"

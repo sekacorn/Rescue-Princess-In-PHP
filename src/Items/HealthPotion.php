@@ -21,7 +21,7 @@ class HealthPotion extends Item
         $this->healAmount = 50;
     }
 
-    public function use(CombatantInterface $target = null): string
+    public function use(?CombatantInterface $target = null): string
     {
         if ($target === null) {
             return "You can't use this on nothing! (Unlike JavaScript's 'undefined')";

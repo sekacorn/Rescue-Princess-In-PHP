@@ -13,7 +13,7 @@ class Narrator
      */
     public static function tell(string $text, int $delayMs = 30): void
     {
-        $chars = mb_str_split($text);
+        $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         foreach ($chars as $char) {
             echo $char;
             if ($char !== ' ') {

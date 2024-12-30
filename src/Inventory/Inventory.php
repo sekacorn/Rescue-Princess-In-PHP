@@ -44,7 +44,7 @@ class Inventory implements InventoryInterface
         return $this->items;
     }
 
-    public function useItem(string $itemName, CombatantInterface $target = null): void
+    public function useItem(string $itemName, ?CombatantInterface $target = null): void
     {
         $item = $this->getItem($itemName);
         if ($item) {

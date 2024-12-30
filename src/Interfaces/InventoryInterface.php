@@ -15,5 +15,5 @@ interface InventoryInterface
     public function hasItem(string $itemName): bool;
     public function getItem(string $itemName): ?Item;
     public function listItems(): array;
-    public function useItem(string $itemName, CombatantInterface $target = null): void;
+    public function useItem(string $itemName, ?CombatantInterface $target = null): void;
 }

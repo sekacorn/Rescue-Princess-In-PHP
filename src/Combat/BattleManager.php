@@ -7,6 +7,7 @@ use RescuePrincess\Interfaces\CombatantInterface;
 use RescuePrincess\Core\GameLogger;
 use RescuePrincess\Strategy\DeprecationWarning;
 use RescuePrincess\Strategy\NormalAttack;
+use RescuePrincess\Items\PhpManual;
 
 /**
  * Battle Manager
@@ -140,10 +141,10 @@ class BattleManager
 
         echo "\n📦 Choose an item:" . PHP_EOL;
         $index = 1;
-        $itemNames = [];
+        $itemChoices = [];
         foreach ($items as $item) {
             echo "  [{$index}] {$item->getName()}" . PHP_EOL;
-            $itemNames[$index] = $item->getName();
+            $itemChoices[$index] = $item;
             $index++;
         }
         echo "  [0] Cancel" . PHP_EOL;
@@ -156,8 +157,10 @@ class BattleManager
             return;
         }
 
-        if (isset($itemNames[(int)$choice])) {
-            $this->knight->getInventory()->useItem($itemNames[(int)$choice], $this->knight);
+        if (ctype_digit($choice) && isset($itemChoices[(int)$choice])) {
+            $item = $itemChoices[(int)$choice];
+            $target = $item instanceof PhpManual ? $this->enemy : $this->knight;
+            $this->knight->getInventory()->useItem($item->getName(), $target);
         } else {
             echo "Invalid choice!" . PHP_EOL;
         }

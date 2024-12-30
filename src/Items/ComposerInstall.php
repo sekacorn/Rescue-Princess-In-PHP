@@ -18,7 +18,7 @@ class ComposerInstall extends Item
         );
     }
 
-    public function use(CombatantInterface $target = null): string
+    public function use(?CombatantInterface $target = null): string
     {
         if ($target === null) {
             return "You need a target to use this on!";

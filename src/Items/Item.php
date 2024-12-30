@@ -29,5 +29,5 @@ abstract class Item
         return $this->description;
     }
 
-    abstract public function use(CombatantInterface $target = null): string;
+    abstract public function use(?CombatantInterface $target = null): string;
 }

@@ -45,25 +45,15 @@ This is the most gloriously over-engineered princess rescue mission ever written
 
 ### Requirements
 - PHP 7.4 or higher
-- Composer
+- A terminal that can display UTF-8 characters
 
 ### Setup
 
-**Windows:**
-```batch
-build.bat
-```
+No build step or Composer installation is required. The game uses its built-in
+autoloader when Composer is unavailable. If you already use Composer, the
+optional `build.bat` or `build.sh` scripts can generate an optimized autoloader.
 
-**Unix/Linux/Mac:**
-```bash
-chmod +x build.sh run.sh
-./build.sh
-```
-
-This will:
-1. Install dependencies via Composer
-2. Generate optimized autoloader
-3. Prepare the game for running
+On Unix/Linux/Mac, run `chmod +x run.sh` before using the run script.
 
 ## How to Play
 

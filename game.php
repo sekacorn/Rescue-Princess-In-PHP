@@ -12,7 +12,7 @@
  * you might as well do it with SOLID principles.
  */
 
-require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/autoload.php';
 
 use RescuePrincess\Entities\Knight;
 use RescuePrincess\Entities\Princess;
@@ -142,24 +142,24 @@ class RescuePrincessGame
         Narrator::pause(1);
 
         // Multiple encounters
-        $this->faceGuards();
-
-        if (!$this->knight->isAlive()) {
-            $this->gameOver();
+        if (!$this->faceGuards()) {
+            if (!$this->knight->isAlive()) {
+                $this->gameOver();
+            }
             return;
         }
 
-        $this->faceDragon();
-
-        if (!$this->knight->isAlive()) {
-            $this->gameOver();
+        if (!$this->faceDragon()) {
+            if (!$this->knight->isAlive()) {
+                $this->gameOver();
+            }
             return;
         }
 
         $this->rescuePrincess();
     }
 
-    private function faceGuards(): void
+    private function faceGuards(): bool
     {
         Narrator::announce("CASTLE ENTRANCE");
         Narrator::tell("Two guards block your path!", 20);
@@ -175,10 +175,10 @@ class RescuePrincessGame
             if (!$battle->startBattle()) {
                 // Player fled or lost
                 if (!$this->knight->isAlive()) {
-                    return;
+                    return false;
                 }
                 echo "\n🏃 You fled back to safety...\n" . PHP_EOL;
-                return;
+                return false;
             }
         }
 
@@ -188,9 +188,11 @@ class RescuePrincessGame
             echo "\n[Press Enter to continue...]";
             fgets(STDIN);
         }
+
+        return true;
     }
 
-    private function faceDragon(): void
+    private function faceDragon(): bool
     {
         Narrator::announce("THE DRAGON'S LAIR");
 
@@ -208,15 +210,16 @@ class RescuePrincessGame
 
         if (!$battle->startBattle()) {
             if (!$this->knight->isAlive()) {
-                return;
+                return false;
             }
             echo "\n🏃 You fled from the dragon! The princess remains captive...\n" . PHP_EOL;
-            return;
+            return false;
         }
 
         Narrator::announce("DRAGON DEFEATED!");
         Narrator::tell("The dragon crumbles into a pile of deprecated code fragments!", 20);
         Narrator::pause(2);
+        return true;
     }
 
     private function rescuePrincess(): void

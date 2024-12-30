@@ -18,7 +18,7 @@ class PhpManual extends Item
         );
     }
 
-    public function use(CombatantInterface $target = null): string
+    public function use(?CombatantInterface $target = null): string
     {
         if ($target === null) {
             return "You flip through the manual looking for array_* functions. There are 79 of them. WHY?!";
