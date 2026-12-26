@@ -1,7 +1,7 @@
 # Rescue the Princess in PHP (Enterprise Edition™)
 
 > Proving that PHP can rescue princesses too! Suck it, other programming languages! It can be done mate and after 10000 tear drops that meme is  buried and dead. May Lovelace rest it's souls
-
+ 
 ## About
 
 This is the most gloriously over-engineered princess rescue mission ever written in PHP. What started as a joke response to the "Rescue the Princess" programming meme has evolved into a full-fledged enterprise-grade RPG featuring:
