@@ -3,8 +3,8 @@
 > Proving that PHP can rescue princesses too! Suck it, other programming languages! It can be done mate and after 10000 tear drops that meme is  buried and dead. May Lovelace rest it's souls
  
 ## About
-
-This is the most gloriously over-engineered princess rescue mission ever written in PHP. What started as a joke response to the "Rescue the Princess" programming meme has evolved into a full-fledged enterprise-grade RPG featuring:
+It is response to "https://www.reddit.com/r/ProgrammerHumor/comments/55vswb/how_to_save_the_princess_in_8_programming/" Post on reddit from 2016
+This reponse is the most gloriously over-engineered princess rescue mission ever written in PHP. What started as a joke response to the "Rescue the Princess" programming meme has evolved into a full-fledged enterprise-grade RPG featuring:
 
 - **Enterprise Design Patterns** (Factory, Strategy, Observer, Singleton)
 - **SOLID Principles** (because rescuing princesses should be maintainable)
