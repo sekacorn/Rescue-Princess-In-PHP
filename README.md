@@ -44,7 +44,7 @@ This is the most gloriously over-engineered princess rescue mission ever written
 ## Installation
 
 ### Requirements
-- PHP 7.4 or higher
+- PHP 8.3 or higher
 - A terminal that can display UTF-8 characters
 
 ### Setup
